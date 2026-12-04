@@ -14,10 +14,10 @@ head:
   
   # 网站图标
   favicon:
-    ico: 
-    small: 
-    medium: 
-    apple_touch_icon: 
+    ico: /favicon.ico
+    small: /favicon-16x16.png
+    medium: /favicon-32x32.png
+    apple_touch_icon: /apple-touch-icon.png
     safari_pinned_tab: 
   
   # 社交分享链接

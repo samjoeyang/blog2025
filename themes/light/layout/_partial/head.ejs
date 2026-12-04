@@ -35,7 +35,7 @@
     <meta property="og:image" content="<%= config.cover %>"/>
   <% } %>
 
-  <%- favicon_tag('favicon.png') %>
+  <%- favicon_tag('/favicon.png') %>
   <% if (config.feed) { %>
     <%- feed_tag() %>
   <% } else if (theme.rss) { %>
