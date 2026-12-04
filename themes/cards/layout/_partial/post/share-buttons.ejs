@@ -1,4 +1,7 @@
 <% if (theme.social_share && theme.social_share.enable) { %>
+<!-- 分享相关脚本只在有分享按钮的页面加载 -->
+<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script defer src="/js/wechat-share.js"></script>
 <div class="post-share">
     <div class="share-buttons">
         <% theme.social_share.networks.forEach(function(network) { %>

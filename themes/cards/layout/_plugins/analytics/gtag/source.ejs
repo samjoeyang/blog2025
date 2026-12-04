@@ -1,9 +1,25 @@
 <% if (theme.analytics && theme.analytics.gtags_site_id) { %>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=<%= theme.analytics.gtags_site_id %>"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '<%= theme.analytics.gtags_site_id %>');
-    </script>
-<% } %> 
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '<%= theme.analytics.gtags_site_id %>');
+    // gtag.js 初始化会在主线程跑一段较重的同步任务。放在 <head> 里会挤占首屏关键路径，
+    // 表现为 Chrome 控制台的 "setTimeout handler took XXXms" Violation，并拖慢 FCP。
+    // 改为等页面 load 完成后再于空闲期动态插入脚本；config 仍会先入 dataLayer 队列，pageview 不丢。
+    (function () {
+      var load = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=<%= theme.analytics.gtags_site_id %>';
+        document.head.appendChild(s);
+      };
+      var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 300); };
+      if (document.readyState === 'complete') {
+        idle(load);
+      } else {
+        window.addEventListener('load', function () { idle(load); });
+      }
+    })();
+</script>
+<% } %>

@@ -1,12 +1,24 @@
 <% if (theme.google_analytics){ %>
+<!-- GA4（gtag.js）。旧版 UA analytics.js 已于 2023-07-01 停止采集数据，不再使用。
+     脚本延后到 load + idle 再加载，避免挤占首屏关键路径 -->
 <script>
-	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-			m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-	})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-	ga('create', '<%= theme.google_analytics %>', 'auto');
-	ga('send', 'pageview');
-
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', '<%= theme.google_analytics %>');
+	(function () {
+		var load = function () {
+			var s = document.createElement('script');
+			s.async = true;
+			s.src = 'https://www.googletagmanager.com/gtag/js?id=<%= theme.google_analytics %>';
+			document.head.appendChild(s);
+		};
+		var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 300); };
+		if (document.readyState === 'complete') {
+			idle(load);
+		} else {
+			window.addEventListener('load', function () { idle(load); });
+		}
+	})();
 </script>
 <% } %>

@@ -353,7 +353,9 @@ comments:
 # ---------------------------------------------------------------
 
 analytics:
-  google_site_id: G-KBL1X494XR
+  # 旧版 UA（analytics.js）已于 2023-07-01 停止采集数据，留空以移除该脚本
+  google_site_id:
+  # GA4：gtag.js 由插件延后到 load + idle 再加载
   gtags_site_id: G-KBL1X494XR
   baidu_site_id: 
   cnzz_site_id: 
@@ -582,9 +584,9 @@ vendors:
     js: 
 
   # 自定义 script
+  # 注：二维码库与微信分享脚本只在文章页的分享按钮里用到，已下沉到
+  # layout/_partial/post/share-buttons.ejs，避免在首页/归档页白拉两个脚本
   custom_script:
-    - '<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>'
-    - '<script defer src="/js/wechat-share.js"></script>'
   # 如果你想要在特定位置显示广告，你还需要在相应的位置添加广告单元代码。广告单元代码通常看起来像这样：
   # <ins class="adsbygoogle"
   #    style="display:block"

@@ -1,4 +1,7 @@
 <% if (theme.comments.use === 'utterances') { %>
+<!-- 必须同步执行（不能 defer/async）：utterances 的 client.js 在加载时会读取
+     localStorage['utterances-session']，本脚本要赶在它之前清掉无法解密的陈旧 session -->
+<script src="/js/utterances-session-reset.js"></script>
 <div id="utterances-container" sid="<%= page.path %>"></div>
 <script type="text/javascript">
   var repo = "<%= theme.comments.utterances.repo%>";
