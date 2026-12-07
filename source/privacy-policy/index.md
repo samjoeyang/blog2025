@@ -43,7 +43,7 @@ title: 隐私政策
 本隐私政策可能不定期更新。重大变更会在网站首页发布通知。
 
 ## 联系方式
-如有任何疑问，请联系：samjoeyang@agentmail.to
+如有任何疑问，请联系：samjoeyang#gmail.com（发邮件时请将 # 替换为 @）
 
 ---
 

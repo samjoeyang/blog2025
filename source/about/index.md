@@ -37,7 +37,7 @@ title: 关于我
 
 - X / Twitter: [@samjoeyang](https://x.com/samjoeyang)
 - GitHub: [samjoeyang](https://github.com/samjoeyang)
-- Email: samjoeyang@agentmail.to
+- Email: samjoeyang#gmail.com（发邮件时请将 # 替换为 @）
 
 ---
 
