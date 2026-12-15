@@ -28,6 +28,7 @@ if (is_archive()) {
     <meta name="keywords" content="<%= keywords %>">
 <% } %>
 
-<% if (page.layout === 'search') { %>
-    <link rel="canonical" href="<%= page.permalink %>">
+<% if (page.layout === 'search' || page.layout === 'static') { %>
+    <% var canonical = page.canonical || (page.permalink || '').replace(/index\.html$/, ''); %>
+    <link rel="canonical" href="<%= canonical %>">
 <% } %>
