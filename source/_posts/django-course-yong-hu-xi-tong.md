@@ -21,7 +21,7 @@ description: django-allauth
 
     \`\`\`python
 
-    **Specify the context processors as follows:**
+    Specify the context processors as follows:
 
     TEMPLATES = \[ { 'BACKEND': 'django.template.backends.django.DjangoTemplates', 'DIRS': \[], 'APP\_DIRS': True, 'OPTIONS': { 'context\_processors': \[
 
@@ -145,11 +145,11 @@ INSTALLED\_APPS = ( ...
 
 SITE\_ID = 1
 
-**############**
+############
 
 ## allauth基本设定 \#
 
-**############**
+############
 
 ACCOUNT\_AUTHENTICATION\_METHOD = 'username\_email' ACCOUNT\_EMAIL\_REQUIRED = True LOGIN\_REDIRECT\_URL = "/case"
 
@@ -157,19 +157,19 @@ ACCOUNT\_AUTHENTICATION\_METHOD = 'username\_email' ACCOUNT\_EMAIL\_REQUIRED = T
 
 AUTHENTICATION\_BACKENDS = ( 'allauth.account.auth\_backends.AuthenticationBackend', 'django.contrib.auth.backends.ModelBackend', )
 
-**####################**
+####################
 
 ## django-auth登录地址设定  \#
 
-**####################**
+####################
 
 LOGIN\_URL="/users/login/" #?next=/
 
-**######**
+######
 
 ## 邮箱设定  \#
 
-**######**
+######
 
 EMAIL\_HOST = "smtp.mail.com" EMAIL\_PORT = 25 #QQ邮箱使用587 EMAIL\_HOST\_USER = "user@mail.com" EMAIL\_HOST\_PASSWORD = "password" # 这个不是邮箱密码，而是授权码 EMAIL\_USE\_TLS = True # 这里必须是 True，否则发送不成功 EMAIL\_FROM = "user@mail.com" # 发件人 DEFAULT\_FROM\_EMAIL = "UNOECP [user@mail.com](mailto:user@mail.com)" # 默认发件人(如果不添加DEFAULT\_FROM\_EMAIL字段可能会导致如下错误: 451, b'Sender address format error.', 'webmaster@localhost')
 

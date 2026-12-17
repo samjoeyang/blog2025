@@ -24,7 +24,7 @@ description: 转自：大江狗 https://mp.weixin.qq.com/s/57aoG2aSdhWgCoXPmQd5z
 
 ![](/images/django/2-1.jpg)
 
-### **准备工作** 
+### 准备工作 
 
 在正式开始前，我们先要用virtualenv创建一个新的Python虚拟环境。如果你使用PyCharm创建Django项目，它会自动为你创建好一个虚拟环境。
 
@@ -59,7 +59,7 @@ INSTALLED_APPS =(
 
 注意: 如果你使用的Django版本很低或希望避免自己的app名与第三方库的app名冲突，你需要使用`blog.apps.BlogConfig`替换`blog`。
 
-**创建模型 (models)**
+创建模型 (models)
 
 编辑`blog/models.py`文件, 创建`Article`模型，用于存储我们博客的文章数据。用户(User)与文章(Article)是单对多的关系(ForeinKey)，因为一个用户可以发表多篇文章。为了方便，用户模型我们使用了Django自带的用户模型。
 
@@ -129,7 +129,7 @@ admin.site.register(Article, ArticleAdmin)
 python manage.py runserver
 ```
 
-**自定义序列化器(serializers.py)**
+自定义序列化器(serializers.py)
 
 利用DRF开发Web API的第一步总是自定义序列化器(serializers)。序列化器的作用是将模型实例(比如用户、文章)序列化和反序列化为诸如`json`之类的表示形式。一个模型实例可能有许多字段属性，但一般情况下你不需要把所有字段信息以JSON格式数据返回给用户。序列化器定义了需要对一个模型实例的哪些字段进行序列化/反序列化, 并可对客户端发送过来的数据进行验证和存储。
 
@@ -137,7 +137,7 @@ python manage.py runserver
 
 下面我们将分别展示如何使用`Serializer`类和`ModelSerializer`类自定义序列化器。
 
-### **使用Serializers类**
+### 使用Serializers类
 
 在`blog`的目录下创建一个名为`serializers.py`文件，并添加以下内容。
 
@@ -177,11 +177,11 @@ class ArticleSerializer(serializers.Serializer):
 
 序列化器类与Django `Form`类非常相似，并在各种字段中设置各种验证，例如`required`，`max_length`和`default`。
 
-**注意**：定义序列化器时一定要注明哪些是仅可读字段(read-only fields)，哪些是普通字段。对于read-only fields，客户端是不需要也不能够通过POST或PUT请求提交相关数据进行反序列化的。
+注意：定义序列化器时一定要注明哪些是仅可读字段(read-only fields)，哪些是普通字段。对于read-only fields，客户端是不需要也不能够通过POST或PUT请求提交相关数据进行反序列化的。
 
 本例中ID和create\_date都是由模型自动生成，每个article的author我们也希望在视图中与request.user绑定，而不是由用户通过POST或PUT自行修改，所以这些字段都是read-only。相反title，body和status是用户可以添加或修改的字段，所以不能设成read-only。
 
-### **使用ModelSerializers类**
+### 使用ModelSerializers类
 
 我们的`ArticleSerializer`类中重复了很多包含在`Article`模型（model）中的字段信息。使用`ModelSerializer`类可以重构我们的序列化器类，使整体代码更简洁。
 
@@ -195,7 +195,7 @@ class ArticleSerializer(serializers.ModelSerializer):
         read_only_fields = ('id', 'author', 'create_date')
 ```
 
-**编写API视图(views.py)**
+编写API视图(views.py)
 
 接下来我们要使用自定义的序列化器来编写API视图，处理客户端的请求，并给出响应。与Django一样，DRF也支持使用基于函数的视图(Functional Based View, FBV)和基于类的视图(Class Based View, CBV)来编写视图(views)。
 
@@ -276,7 +276,7 @@ request.data  # 处理任意数据  适用于'POST'，'PUT'和'PATCH'方法
 
 注意: 我们不再显式地将请求或响应绑定到特定的内容类型比如HttpResponse和JSONResponse，我们统一使用Response方法返回响应，该方法支持内容协商，可根据客户端请求的内容类型返回不同的响应数据。
 
-### **给我们的网址添加可选的格式后缀(urls.py)**
+### 给我们的网址添加可选的格式后缀(urls.py)
 
 为了充分利用我们的响应不再与单一内容类型连接，我们可以为API路径添加对格式后缀的支持。使用格式后缀给我们明确指定了给定格式的URL，这意味着我们的API将能够处理诸如http://example.com/api/items/4.json之类的URL。
 
@@ -317,12 +317,12 @@ urlpatterns = [
 ]
 ```
 
-**API测试**\
+API测试\
 
 
 启动Django服务器后，就可以开始测试我们的API是否工作正常了。测试工具有很多，比如简便的curl命令和强大的postman，我们这里使用DRF自带的图形化测试界面。
 
-\[**GET**] http://127.0.0.1:8000/v1/articles
+\[GET] http://127.0.0.1:8000/v1/articles
 
 发送GET请求到/v1/articles, 我们可以看HTTP=200 OK的字样和json格式的文章列表数据。
 
@@ -333,19 +333,19 @@ urlpatterns = [
 
 ![](/images/django/2-3-0.png)
 
-\[**POST**] http://127.0.0.1:8000/v1/articles
+\[POST] http://127.0.0.1:8000/v1/articles
 
 发送POST请求到/v1/articles。在GET页面下方下拉框选择json格式数据，数据为由序列化器中定义的非read-only字段组成的json对象，点击POST提交后即可看到新的文章已经添加。
 
 ![](/images/django/2-4-0.png)
 
-\[**GET**] http://127.0.0.1:8000/v1/articles/3
+\[GET] http://127.0.0.1:8000/v1/articles/3
 
 发送get请求到/v1/articles/3，获取第3篇文章详情。
 
 ![](/images/django/2-5-0.webp)
 
-\[**PUT**] http://127.0.0.1:8000/v1/articles/3
+\[PUT] http://127.0.0.1:8000/v1/articles/3
 
 发送PUT请求到/v1/articles。在GET页面下方下拉框下选择json格式数据，数据为由序列化器中定义的非read-only字段组成的json对象，点击PUT提交后即可看到第3篇文章标题及状态已经由draft变成published。
 
@@ -353,7 +353,7 @@ urlpatterns = [
 
 DELETE请求非常简单，点击页面上DELETE按钮即可，这里就不展示了。
 
-**小结**
+小结
 
 本文总结了定义序列化器的两种方式，并以博客为例使用了基于函数的视图开发了两个简单的API端点。需要值得注意的有以下几点：
 

@@ -28,7 +28,7 @@ tags: ["调试工具", "Django Debug Toolbar", "性能优化"]
      import debug_toolbar
      urlpatterns = [url(r'^__debug__/', include(debug_toolbar.urls)), ] + urlpatterns
     ```
-4. 启动项目即可在页面看到效果，页面风格可以选择，
+4. 启动项目即可在页面看到效果，页面风格可以选择
    * site-packages --->django\_debug\_toolbar----->settings.py
    * 打开settings文件后找得到(CONFIG\_DEFAULTS) 变量 ， 修改key: JQUERY\_URL的value。
    *   第三方面板:

@@ -5,7 +5,7 @@ categories: Django实战教程
 tags: ["Redis", "缓存", "性能优化", "Django"]
 ---
 
-### **CACHES的配置**
+### CACHES的配置
 
 本项目使用的redis进行的缓存 `sudo apt-get install -y redis` 配合hiredis访问redis
 

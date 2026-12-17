@@ -21,7 +21,7 @@ description: >-
 
 ![](/images/django/3-1.webp)
 
-**为什么要使用基于类的视图(CBV)?**
+为什么要使用基于类的视图(CBV)?
 
 一个中大型的Web项目代码量通常是非常大的，如果全部使用函数视图写，那么代码的复用率是非常低的。而使用类视图呢，就可以有效的提高代码复用，因为类是可以被继承的，可以拓展的。特别是将一些可以共用的功能抽象成Mixin类或基类后可以减少重复造轮子的工作。
 
@@ -34,9 +34,9 @@ DRF推荐使用基于类的视图(CBV)来开发API, 并提供了4种开发CBV开
 
 很多人会疑惑，到底哪种CBV开发模式更好? 我们将逐一分析，并在文尾给出答案。本文代码较多，手机上如果竖屏阅读不方便，建议横屏阅读。
 
-**使用基础APIView类**
+使用基础APIView类
 
-DRF的APIView类继承了Django自带的View类, 一样可以按请求方法调用不同的处理函数，比如get方法处理GET请求，post方法处理POST请求。**不过DRF的APIView要强大得多。它不仅支持更多请求方法，而且对Django的request对象进行了封装，可以使用request.data获取用户通过POST, PUT和PATCH方法发过来的数据，而且支持插拔式地配置认证、权限和限流类。**
+DRF的APIView类继承了Django自带的View类, 一样可以按请求方法调用不同的处理函数，比如get方法处理GET请求，post方法处理POST请求。不过DRF的APIView要强大得多。它不仅支持更多请求方法，而且对Django的request对象进行了封装，可以使用request.data获取用户通过POST, PUT和PATCH方法发过来的数据，而且支持插拔式地配置认证、权限和限流类。
 
 现在我们可以使用APIView类重写我们之前的函数视图了。
 
@@ -125,7 +125,7 @@ urlpatterns = format_suffix_patterns(urlpatterns)
 
 ![](/images/django/3-2.webp)
 
-**使用Mixin类和GenericAPI类混配**
+使用Mixin类和GenericAPI类混配
 
 使用基础的APIView类并没有大量简化我们的代码。如果你仔细地观察，你还会发现与增删改查操作相关的代码包括返回内容对所有模型几乎都是一样的。比如你现在需要对文章类别Category模型也进行序列化和反序列化，你只需要复制Article视图代码，将Article模型改成Category模型, 序列化类由ArticleSeralizer类改成CategorySerializer类就行了。
 
@@ -153,7 +153,7 @@ class ArticleList(mixins.ListModelMixin,
         return self.create(request, *args, **kwargs)
 ```
 
-我们现在需要花些时间研究下这段代码，看看到底发生了什么。**GenericAPIView 类继承了APIView类，提供了基础的API视图。它对用户请求进行了转发，并对Django自带的request对象进行了封装。不过它比APIView类更强大，因为它还可以通过queryset和serializer\_class属性指定需要序列化与反序列化的模型或queryset及所用到的序列化器类。**
+我们现在需要花些时间研究下这段代码，看看到底发生了什么。GenericAPIView 类继承了APIView类，提供了基础的API视图。它对用户请求进行了转发，并对Django自带的request对象进行了封装。不过它比APIView类更强大，因为它还可以通过queryset和serializer\_class属性指定需要序列化与反序列化的模型或queryset及所用到的序列化器类。
 
 这里的 ListModelMixin 和 CreateModelMixin类则分别引入了.list() 和 .create() 方法，当用户发送get请求时调用Mixin提供的list()方法，将指定queryset序列化后输出，发送post请求时调用Mixin提供的create()方法，创建新的实例对象。
 
@@ -204,7 +204,7 @@ class ArticleList(mixins.ListModelMixin,
 
 .perform\_create这个钩子函数是CreateModelMixin类自带的，用于执行创建对象时需要执行的其它方法，比如发送邮件等功能，有点类似于Django的信号。类似的钩子函数还有UpdateModelMixin提供的.perform\_update方法和DestroyModelMixin提供的.perform\_destroy方法。
 
-**使用通用视图generics.\*类**
+使用通用视图generics.\*类
 
 将Mixin类和GenericAPI类混配，已经帮助我们减少了一些代码，但我们还可以做得更好，比如将get请求与mixin提供的list方法进行绑定感觉有些多余。幸好DRF还提供了一套常用的将 Mixin 类与 GenericAPI类已经组合好了的视图，开箱即用，可以进一步简化我们的代码，如下所示：
 
@@ -225,16 +225,16 @@ class ArticleDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class =ArticleSerializer
 ```
 
-顾名思义，generics.ListCreateAPIView类支持List、Create两种视图功能，分别对应GET和POST请求。generics.RetrieveUpdateDestroyAPIView支持Retrieve、Update、Destroy操作，其对应方法分别是GET、PUT和DELETE。
+顾名思义，generics.ListCreateAPIView类支持List、Create两种视图功能，分别对应GET和POST请求。generics.RetrieveUpdateDestroyAPIView支持Retrieve，Update，Destroy操作，其对应方法分别是GET和PUT和DELETE。
 
 寥寥几行，实现了我们所有想要的功能，神不神奇?\
 
 
 其它常用generics.\*类视图还包括ListAPIView, RetrieveAPIView, RetrieveUpdateAPIView等等。
 
-**使用视图集(viewset)**
+使用视图集(viewset)
 
-使用通用视图generics.\*类后视图代码已经大大简化，但是ArticleList和ArticleDetail两个类中queryset和serializer\_class属性依然存在代码重复。使用视图集可以将两个类视图进一步合并，一次性提供List、Create、Retrieve、Update、Destroy这5种常见操作，这样queryset和seralizer\_class属性也只需定义一次就好, 如下所示：
+使用通用视图generics.\*类后视图代码已经大大简化，但是ArticleList和ArticleDetail两个类中queryset和serializer\_class属性依然存在代码重复。使用视图集可以将两个类视图进一步合并，一次性提供List，Create，Retrieve，Update和Destroy这5种常见操作，这样queryset和seralizer\_class属性也只需定义一次就好, 如下所示：
 
 _# blog/views.py_
 
@@ -273,7 +273,7 @@ urlpatterns = [
 urlpatterns += router.urls
 ```
 
-你或许又要问了，一个视图集对应List、Create、Retrieve、Update、Destroy这5种操作。有时候我只需要其中的几种操作，该如何实现呢？答案是在urls.py中指定方法映射即可，如下所示：
+你或许又要问了，一个视图集对应List，Create，Retrieve，Update和Destroy这5种操作。有时候我只需要其中的几种操作，该如何实现呢？答案是在urls.py中指定方法映射即可，如下所示：
 
 _# blog/urls.py_
 
@@ -304,7 +304,7 @@ urlpatterns = format_suffix_patterns(urlpatterns)
 
 Django视图集viewset代码最少，但这是以牺牲了代码的可读性为代价的，因为它对代码进行了高度地抽象化。另外urls由router生成，不如自己手动配置的清楚。
 
-**使用哪种CBV类更好?**
+使用哪种CBV类更好?
 
 DRF提供了4种编写CBV类API的方式，哪种更好呢? 答案是各有利弊。小编个人认为大家只需掌握以下三种方式即可：\
 

@@ -5,18 +5,18 @@ tags: [Django, 实时通知, WebSocket, Channels, Mailgun, Celery, 全栈开发,
 ---
 
 
-在现代 Web 应用中，实时通知系统是提升用户体验的关键功能。本文将带你一步步实现一个完整的 Django 实时通知系统，涵盖站内通知、邮件推送、WebSocket 实时消息等多种通知方式，通过 `channels`、`django-notifications-hq`、`django-anymail` 和 Mailgun 的深度集成，构建一个高性能、可扩展的通知解决方案。
+在现代 Web 应用中，实时通知系统是提升用户体验的关键功能。本文将带你一步步实现一个完整的 Django 实时通知系统，涵盖站内通知，邮件推送，WebSocket 实时消息等多种通知方式，通过 `channels`，`django-notifications-hq`，`django-anymail` 和 Mailgun 的深度集成，构建一个高性能和可扩展的通知解决方案。
 
 
 ## 一、系统架构概述
 
 我们将构建的通知系统包含以下核心组件：
 
-- **Django**：作为主框架，处理业务逻辑和数据存储。
-- **channels**：提供 WebSocket 支持，实现实时消息推送。
-- **django-notifications-hq**：管理站内通知，存储通知数据并提供查询接口。
-- **django-anymail + Mailgun**：实现邮件通知，确保高送达率。
-- **Redis**：作为 channels 的消息队列和缓存，支持多服务器部署。
+- Django：作为主框架，处理业务逻辑和数据存储。
+- channels：提供 WebSocket 支持，实现实时消息推送。
+- django-notifications-hq：管理站内通知，存储通知数据并提供查询接口。
+- django-anymail + Mailgun：实现邮件通知，确保高送达率。
+- Redis：作为 channels 的消息队列和缓存，支持多服务器部署。
 
 系统工作流程：
 1. 用户触发通知事件（如评论、点赞）。
@@ -418,9 +418,9 @@ notify.send(
 ```
 
 ### 3. 验证结果
-1. **数据库**：检查 `notifications_notification` 表是否有新记录。
-2. **WebSocket**：打开浏览器控制台，查看是否收到实时通知。
-3. **邮件**：检查收件箱是否收到通知邮件。
+1. 数据库：检查 `notifications_notification` 表是否有新记录。
+2. WebSocket：打开浏览器控制台，查看是否收到实时通知。
+3. 邮件：检查收件箱是否收到通知邮件。
 
 
 ## 九、性能优化与扩展
@@ -576,10 +576,10 @@ class EmailNotificationBackend(BaseBackend):
 
 通过本文的完整方案，你已成功构建了一个功能全面的 Django 实时通知系统，包括：
 
-1. **站内通知**：使用 `django-notifications-hq` 存储和管理通知。
-2. **实时推送**：通过 `channels` 和 WebSocket 实现即时消息推送。
-3. **邮件通知**：集成 `django-anymail` 和 Mailgun 确保高送达率。
-4. **异步处理**：利用 Redis 和 Celery 提升系统性能。
+1. 站内通知：使用 `django-notifications-hq` 存储和管理通知。
+2. 实时推送：通过 `channels` 和 WebSocket 实现即时消息推送。
+3. 邮件通知：集成 `django-anymail` 和 Mailgun 确保高送达率。
+4. 异步处理：利用 Redis 和 Celery 提升系统性能。
 
 这个系统具有良好的扩展性，你可以根据需求添加更多通知渠道（如短信、APP 推送），或定制更复杂的通知规则和用户偏好设置。
 希望本文能帮助你快速上手 Django 实时通知系统的开发。如果你有任何问题或建议，欢迎在评论区交流讨论！

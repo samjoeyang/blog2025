@@ -26,7 +26,7 @@ tags: []
 - [编写代码](/django-course-bian-xie-models.py-he-admin.py/)
 - [Excel 数据导入](/django-course-excel/)
 
-**Tips**
+Tips
 - [中文适配的问题](/django-course-jie-jue-zhong-wen-kuo-pei-de-wen-ti/)
 - [应用名称如何使用中文](/django-course-ying-yong-ming-cheng-tian-jia-zhong-wen/)
 - [Django 后台标题修改](/django-course-django/)
@@ -35,26 +35,26 @@ tags: []
 
 ## 🏗️ DjangoCMS
 
-**准备工作**
+准备工作
 - [Python 环境](/django-course-python/)
 - [MySQL-Server 安装](/django-course-mysql-server/)
 
-**安装与配置**
+安装与配置
 - [安装](/django-course-an-zhuang-yu-settings-pei-zhi/)
 - [settings 配置](/django-course-settings/)
 
-**模板配置**
+模板配置
 - [模版配置](/django-course-mo-ban-pei-zhi/)
 - [DjangoCMS 工具栏配置](/django-course-djangocms/)
 - [html 模版页面配置](/django-course-html/)
 - [添加文章内容](/django-course-tian-jia-wen-zhang-nei-rong/)
 
-**集成博客/新闻模块**
+集成博客/新闻模块
 - [集成博客/新闻模块](/django-course-ji-cheng-bo-ke-xin-wen-mo-kuai/)
 - [安装](/django-course-an-zhuang/)
 - [小问题](/django-course-xiao-wen-ti/)
 
-**国际化**
+国际化
 - [Django 的国际化](/django-course-django-1/)
 
 ---

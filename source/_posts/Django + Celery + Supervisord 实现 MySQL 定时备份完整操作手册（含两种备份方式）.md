@@ -6,7 +6,7 @@ tags: [Django, Celery,Supervisord, MySQL, 定时,备份,]
 
 # Django + Celery + Supervisord 实现 MySQL 定时备份完整操作手册（含两种备份方式）
 
-本文档详细介绍如何通过 Django + Celery + Supervisord 实现 MySQL 数据库的定时备份、压缩、邮件发送全流程自动化，提供 **mysqldump 原生备份** 和 **Django dumpdata 备份** 两种方案，适配不同场景需求，并通过 Supervisord 实现服务后台稳定运行。
+本文档详细介绍如何通过 Django + Celery + Supervisord 实现 MySQL 数据库的定时备份、压缩、邮件发送全流程自动化，提供 mysqldump 原生备份 和 Django dumpdata 备份 两种方案，适配不同场景需求，并通过 Supervisord 实现服务后台稳定运行。
 
 # 一、环境准备
 
@@ -230,7 +230,7 @@ if __name__ == '__main__':
 
 # 三、备份任务实现（tasks.py）
 
-在 Django 应用（如 myapp）中创建 tasks.py，实现两种备份方案的核心逻辑，包含备份、压缩、邮件发送、旧文件清理。
+在 Django 应用（如 myapp）中创建 tasks.py，实现两种备份方案的核心逻辑，包含备份，压缩，邮件发送和旧文件清理。
 
 ## 3.1 方案一：mysqldump 原生备份（推荐生产环境）
 
@@ -534,11 +534,11 @@ python manage.py shell
 
 ## 5.2 结果验证
 
-1. **备份文件验证**：进入备份目录，查看是否生成 `.sql.gz`（mysqldump）或 `.json.gz`（dumpdata）文件。
+1. 备份文件验证：进入备份目录，查看是否生成 `.sql.gz`（mysqldump）或 `.json.gz`（dumpdata）文件。
 
-2. **邮件验证**：查看收件邮箱，确认收到带附件的备份通知邮件，附件可正常解压。
+2. 邮件验证：查看收件邮箱，确认收到带附件的备份通知邮件，附件可正常解压。
 
-3. **日志验证**：查看 Celery 日志，确认无错误信息。
+3. 日志验证：查看 Celery 日志，确认无错误信息。
 
 ## 5.3 恢复测试（重要）
 
@@ -570,21 +570,21 @@ python manage.py loaddata dump_your_db_name_20251029_031000.json
 
 |对比维度|mysqldump 原生备份|Django dumpdata 备份|
 |---|---|---|
-|备份内容|完整数据库（表结构、索引、数据、约束）|仅 ORM 模型数据（JSON 格式，无表结构）|
+|备份内容|完整数据库（表结构，索引，数据和约束）|仅 ORM 模型数据（JSON 格式，无表结构）|
 |兼容性|仅适用于 MySQL/MariaDB|跨数据库（支持 MySQL→PostgreSQL→SQLite 等）|
 |文件体积|较小（原生 SQL 压缩率高）|较大（JSON 格式冗余）|
 |恢复效率|高（原生 MySQL 导入）|中（Django ORM 逐行插入）|
 |依赖|需安装 mysql-client|仅依赖 Django 环境|
 |适用场景|生产环境完整备份、灾难恢复|开发/测试环境数据迁移、轻量备份|
-选型建议：生产环境优先使用 **mysqldump 方案**，确保备份完整性和恢复效率；开发测试环境或需要跨数据库迁移时，使用 **dumpdata 方案**。
+选型建议：生产环境优先使用 mysqldump 方案，确保备份完整性和恢复效率；开发测试环境或需要跨数据库迁移时，使用 dumpdata 方案。
 
 # 七、常见问题与排查
 
 ## 7.1 Celery 进程启动失败
 
-- **问题现象**：`sudo supervisorctl status` 显示进程为 `FATAL` 或 `STOPPED`。
+- 问题现象：`sudo supervisorctl status` 显示进程为 `FATAL` 或 `STOPPED`。
 
-- **排查步骤**：
+- 排查步骤：
             查看日志：`tail -f /var/log/celery/worker.log`，定位错误信息。
 
 - 检查虚拟环境路径：确保配置文件中 `command` 中的 Celery 路径正确。
@@ -595,9 +595,9 @@ python manage.py loaddata dump_your_db_name_20251029_031000.json
 
 ## 7.2 备份文件为空或大小异常
 
-- **问题现象**：备份目录生成空文件，或文件大小远小于实际数据库大小。
+- 问题现象：备份目录生成空文件，或文件大小远小于实际数据库大小。
 
-- **排查步骤**：
+- 排查步骤：
             检查数据库账号权限：确保配置的数据库用户有 `SELECT` 和 `LOCK TABLES` 权限。
 
 - 手动执行备份命令：在终端执行 tasks.py 中的备份命令，查看是否报错。
@@ -606,8 +606,8 @@ python manage.py loaddata dump_your_db_name_20251029_031000.json
 
 ## 7.3 邮件发送失败
 
-- **问题现象**：备份文件生成成功，但未收到邮件。
+- 问题现象：备份文件生成成功，但未收到邮件。
 
-- **排查步骤**：
+- 排查步骤：
             查看 Celery 日志：确认是否有邮件发送相关错误（如 SMTP 认证失败）。
 > （注：文档部分内容可能由 AI 生成）

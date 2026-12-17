@@ -34,9 +34,9 @@ HalluPilot-G 是个实验性的平台，研究 AI 幻觉到底是什么、能不
 
 | 组件 | 含义 | 说明 |
 |--------|-------|--------|
-| **Hallu** | Hallucination | 指语言模型生成的不真实内容，是本项目关注的核心现象 |
-| **Pilot** | 导航者 / 驾驶者 | 象征我们对幻觉的操控、研究与引导，也代表试验精神 |
-| **G** | Generation / Group / Gemini | 多重意指：生成式模型、多人协作系统，或具体模型如 Google Gemini |
+| Hallu | Hallucination | 指语言模型生成的不真实内容，是本项目关注的核心现象 |
+| Pilot | 导航者 / 驾驶者 | 象征我们对幻觉的操控、研究与引导，也代表试验精神 |
+| G | Generation / Group / Gemini | 多重意指：生成式模型、多人协作系统，或具体模型如 Google Gemini |
 
 > HalluPilot-G，既是研究"AI 自由生成"的人，也是飞向"机器想象力"的试飞员。
 
@@ -123,7 +123,7 @@ HalluPilot-G 是个实验性的平台，研究 AI 幻觉到底是什么、能不
 - Prompt 设计与模型评估
 
 ## 模块四：谁在使用 HalluPilot-G？
-- 用户案例：研究员、小说家、产品经理、教学平台
+- 用户案例：研究员，小说家，产品经理和教学平台
 - 合作模型：GPT, Gemini, Claude（可添加）
 
 ## 模块五：加入我们
@@ -151,9 +151,9 @@ English Version
 
 ## What is HalluPilot-G?
 
-**HalluPilot-G** is an open, collaborative platform designed to detect, analyze, annotate, and co-create around AI hallucinations.
+HalluPilot-G is an open, collaborative platform designed to detect, analyze, annotate, and co-create around AI hallucinations.
 
-Instead of seeing hallucination as a failure mode, HalluPilot-G treats it as a signal — the edge of machine-generated imagination. It provides tools to interpret, evaluate, tame, or even **intentionally provoke** hallucinations for creative purposes.
+Instead of seeing hallucination as a failure mode, HalluPilot-G treats it as a signal — the edge of machine-generated imagination. It provides tools to interpret, evaluate, tame, or even intentionally provoke hallucinations for creative purposes.
 
 ---
 
@@ -168,7 +168,7 @@ What if hallucinations were:
 - Reflections of latent model structure?
 - A new medium for collaborative creativity?
 
-**HalluPilot-G** aims to explore this frontier.
+HalluPilot-G aims to explore this frontier.
 
 ---
 
@@ -176,9 +176,9 @@ What if hallucinations were:
 
 | Component | Meaning |
 |----------|---------|
-| **Hallu** | Hallucination (AI-generated factual inconsistency) |
-| **Pilot** | Navigator / testbed / driver |
-| **G** | Generation / Group / Gemini / GPT (extensible) |
+| Hallu | Hallucination (AI-generated factual inconsistency) |
+| Pilot | Navigator / testbed / driver |
+| G | Generation / Group / Gemini / GPT (extensible) |
 
 ---
 
@@ -210,7 +210,7 @@ What if hallucinations were:
 We believe that:
 > *Hallucination is not just a problem — it's the starting point for new kinds of creativity.*
 
-By understanding and guiding it, we can build tools that are not only **accurate**, but **imaginative**, **reflective**, and **collaborative**.
+By understanding and guiding it, we can build tools that are not only accurate, but imaginative, reflective, and collaborative.
 
 ---
 

@@ -13,7 +13,7 @@ description: Supervisor安装与配置（Linux/Unix进程管理工具）
 
 原文链接：[http://blog.csdn.net/xyang81/article/details/51555473](http://blog.csdn.net/xyang81/article/details/51555473)
 
-Supervisor（[http://supervisord.org/](http://supervisord.org)）是用Python开发的一个client/server服务，是Linux/Unix系统下的一个进程管理工具，不支持Windows系统。它可以很方便的监听、启动、停止、重启一个或多个进程。用Supervisor管理的进程，当一个进程意外被杀死，supervisort监听到进程死后，会自动将它重新拉起，很方便的做到进程自动恢复的功能，不再需要自己写shell脚本来控制。
+Supervisor（[http://supervisord.org/](http://supervisord.org)）是用Python开发的一个client/server服务，是Linux/Unix系统下的一个进程管理工具，不支持Windows系统。它可以很方便的监听，启动，停止和重启一个或多个进程。用Supervisor管理的进程，当一个进程意外被杀死，supervisort监听到进程死后，会自动将它重新拉起，很方便的做到进程自动恢复的功能，不再需要自己写shell脚本来控制。
 
 因为Supervisor是Python开发的，安装前先检查一下系统否安装了Python2.4以上版本。下面以CentOS7，Python2.7版本环境下，介绍Supervisor的安装与配置步聚：
 
@@ -21,7 +21,7 @@ Supervisor（[http://supervisord.org/](http://supervisord.org)）是用Python开
 
 `wget --no-check-certificate https://bootstrap.pypa.io/ez_setup.py -O - | sudo python`
 
-2、安装supervisor `easy_install supervisor`  `supervisor`安装完成后会生成三个执行程序：`supervisortd`、`supervisorctl`、`echo_supervisord_conf`，分别是`supervisor`的守护进程服务（用于接收进程管理命令）、客户端（用于和守护进程通信，发送管理进程的指令）、生成初始配置文件程序。
+2，安装supervisor `easy_install supervisor`  `supervisor`安装完成后会生成三个执行程序：`supervisortd`，`supervisorctl`，`echo_supervisord_conf`，分别是`supervisor`的守护进程服务（用于接收进程管理命令），客户端（用于和守护进程通信，发送管理进程的指令）和生成初始配置文件程序。
 
 3、配置 运行supervisord服务的时候，需要指定supervisor配置文件，如果没有显示指定，默认在以下目录查找：
 

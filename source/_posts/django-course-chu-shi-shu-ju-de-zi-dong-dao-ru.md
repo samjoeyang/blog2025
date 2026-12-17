@@ -114,7 +114,7 @@ INSERT INTO myapp_person (first_name, last_name) VALUES ('Paul', 'McCartney');
 
 没有钩子提供给后端特定的SQL数据。例如，你有分别为PostgreSQL和SQLite准备的初始数据文件。对于每个应用，Django都会寻找叫做\<app\_label>/sql/\<modelname>.\<backend>.sql的文件，其中\<app\_label>是小写的模型名称，\<modelname>是小写的模型名称，\<backend>是你的设置文件中由ENGINE提供的模块名称的最后一部分（例如，如果你定义了一个数据库，ENGINE的值为django.db.backends.sqlite3，Django会寻找\<app\_label>/sql/\<modelname>.sqlite3.sql）。
 
-后端特定的SQL数据会先于后端无关的SQL数据执行。例如，如果你的应用包含了sql/person.sql 和sql/person.sqlite3.sql文件，而且你已经安装了SQLite应用，Django会首先执行 sql/person.sqlite3.sql的内容，其次才是sql/person.sql
+后端特定的SQL数据会先于后端无关的SQL数据执行。例如，如果你的应用包含了sql/person.sql 和sql/person.sqlite3.sql文件，而且你已经安装了SQLite应用，Django会先执行 sql/person.sqlite3.sql的内容，然后才是sql/person.sql
 
 [参考2](https://cloud.tencent.com/developer/article/1005694)
 
