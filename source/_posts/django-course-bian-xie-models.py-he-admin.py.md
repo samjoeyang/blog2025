@@ -5,7 +5,7 @@ categories: Django实战教程
 tags: ["Django模型", "DjangoAdmin"]
 ---
 
-在新建的应用中编写`models.py`、`admin.py`和`views.py`文件
+在新建的应用中编写`models.py`和`admin.py`和`views.py`文件
 
 &#x20;`models.py`主要是数据库字段设置\
 &#x20;`admin.py`主要是管理界面的设置\
