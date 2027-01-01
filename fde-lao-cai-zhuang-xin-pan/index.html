@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+    <meta charset="utf-8">
+
+    
+
+    <!-- 渲染优化 -->
+    <meta name="renderer" content="webkit">
+    <meta name="force-rendering" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="HandheldFriendly" content="True" >
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- 预连接 CDN 提升加载速度 -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://fundingchoicesmessages.google.com">
+    
+    <!-- FontAwesome 非阻塞加载 -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"></noscript>
+    
+    <!--icon-->
+
+    
+        <link rel="shortcut icon" href="/favicon.ico">
+    
+    
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    
+    
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    
+    
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    
+
+
+    <!-- meta -->
+
+
+<title>FDE：十八年前的那套打法，换了个模型又火了一次 | Need.UNO</title>
+
+
+    <meta name="keywords" content="AI, OpenAI, FDE, Palantir, Anthropic, 前沿部署工程, 技术博客, 编程, 人工智能, AI, 企业管理, 知行笔记, 创业, 软件工程, Hexo, 前端开发, 后端开发, 自动化">
+
+
+
+
+    <!-- OpenGraph -->
+ 
+    <meta name="description" content="去年翻招聘网站，我看到一条挺反常的曲线：传统算法岗的帖子在缩，带 FDE 三个字母的帖子在猛涨。Bloomberry 统计了约 1000 条这类招聘，2025 年 1 到 10 月同比涨了 1165%。这个数字得打个折看。基数本来就小，里面约三成还是换了个头衔的售前工程师。但方向没什么争议，OpenAI、Anthropic 在招，YC 系公司里也有一批在招。 不少人顺手把 FDE 算成 OpenA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FDE：十八年前的那套打法，换了个模型又火了一次">
+<meta property="og:url" content="https://need.uno/fde-lao-cai-zhuang-xin-pan/index.html">
+<meta property="og:site_name" content="Need.UNO">
+<meta property="og:description" content="去年翻招聘网站，我看到一条挺反常的曲线：传统算法岗的帖子在缩，带 FDE 三个字母的帖子在猛涨。Bloomberry 统计了约 1000 条这类招聘，2025 年 1 到 10 月同比涨了 1165%。这个数字得打个折看。基数本来就小，里面约三成还是换了个头衔的售前工程师。但方向没什么争议，OpenAI、Anthropic 在招，YC 系公司里也有一批在招。 不少人顺手把 FDE 算成 OpenA">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-23T01:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T13:56:32.597Z">
+<meta property="article:author" content="Samjoe Yang">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="OpenAI">
+<meta property="article:tag" content="FDE">
+<meta property="article:tag" content="Palantir">
+<meta property="article:tag" content="Anthropic">
+<meta property="article:tag" content="前沿部署工程">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@samjoeyang">
+
+
+    
+<link rel="stylesheet" href="/css/style/main.css">
+ 
+
+    
+    
+    
+
+    
+
+     
+
+    <!-- custom head -->
+
+    
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://need.uno/#website","url":"https://need.uno","name":"Need.UNO","description":"一个技术人的知行笔记：分享技术、管理、编程与商业思考的原创博客","inLanguage":"zh-CN","publisher":{"@id":"https://need.uno/#person"}},{"@type":"Person","@id":"https://need.uno/#person","name":"Samjoe Yang","url":"https://need.uno/about/","sameAs":["https://x.com/samjoeyang","https://github.com/samjoeyang"]}]}</script> 
+    
+
+
+    
+  
+  
+    <meta name="baidu-site-verification" content="codeva-cUEi2fKc7m">
+  
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "FDE：十八年前的那套打法，换了个模型又火了一次",
+  "author": { "@type": "Person", "name": "Samjoe Yang" },
+  "datePublished": "2026-12-23",
+  "dateModified": "2027-01-01",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://need.uno/fde-lao-cai-zhuang-xin-pan/" },
+  "description": "FDE：十八年前的那套打法，换了个模型又火了一次"
+}
+</script>
+
+
+<!-- 百度自动推送 -->
+<script>
+(function(){
+    var bp = document.createElement("script");
+    bp.src = (window.location.protocol === "https:" ? "https://zz.bdstatic.com/linksubmit/push.js" : "http://push.zhanzhang.baidu.com/push.js");
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+    <!-- Google AdSense：自动广告脚本需置于 <head>，且全站仅加载一次 -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1157022733083083" crossorigin="anonymous"></script>
+<meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="Need.UNO" type="application/atom+xml">
+<link rel="alternate" href="/rss2.xml" title="Need.UNO" type="application/rss+xml">
+</head>
+
+    <body>
+        <div id="app" tabindex="-1">
+            <header class="header">
+    <div class="header__left">
+        <a href="/" class="button">
+            <span class="logo__text">Need.UNO</span>
+        </a>
+    </div>
+    <div class="header__right">
+        
+            <div class="navbar__menus">
+                
+                    <a href="/" class="navbar-menu button">首页</a>
+                
+                    <a href="/categories/" class="navbar-menu button">分类</a>
+                
+                    <a href="/tags/" class="navbar-menu button">标签</a>
+                
+                    <a href="/archives/" class="navbar-menu button">归档</a>
+                
+                    <a href="/about/" class="navbar-menu button">关于</a>
+                
+                    <a href="/faq/" class="navbar-menu button">常见问题</a>
+                
+                    <a href="/authentic/" class="navbar-menu button">原创声明</a>
+                
+                    <a href="/privacy-policy/" class="navbar-menu button">隐私</a>
+                
+            </div>
+        
+        
+        
+    <a href="/search/" id="btn-search">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="24" height="24" fill="currentColor" stroke="currentColor" stroke-width="32"><path d="M192 448c0-141.152 114.848-256 256-256s256 114.848 256 256-114.848 256-256 256-256-114.848-256-256z m710.624 409.376l-206.88-206.88A318.784 318.784 0 0 0 768 448c0-176.736-143.264-320-320-320S128 271.264 128 448s143.264 320 320 320a318.784 318.784 0 0 0 202.496-72.256l206.88 206.88 45.248-45.248z"></path></svg>
+    </a>
+
+
+        
+        
+
+        
+            <a class="dropdown-icon button" id="btn-dropdown" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width='24' height='24' fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M3.314,4.8h13.372c0.41,0,0.743-0.333,0.743-0.743c0-0.41-0.333-0.743-0.743-0.743H3.314c-0.41,0-0.743,0.333-0.743,0.743C2.571,4.467,2.904,4.8,3.314,4.8z M16.686,15.2H3.314c-0.41,0-0.743,0.333-0.743,0.743s0.333,0.743,0.743,0.743h13.372c0.41,0,0.743-0.333,0.743-0.743S17.096,15.2,16.686,15.2z M16.686,9.257H3.314c-0.41,0-0.743,0.333-0.743,0.743s0.333,0.743,0.743,0.743h13.372c0.41,0,0.743-0.333,0.743-0.743S17.096,9.257,16.686,9.257z"></path></svg></a>
+            <div class="dropdown-menus" id="dropdown-menus">
+                
+                    <a href="/" class="dropdown-menu button">首页</a>
+                
+                    <a href="/categories/" class="dropdown-menu button">分类</a>
+                
+                    <a href="/tags/" class="dropdown-menu button">标签</a>
+                
+                    <a href="/archives/" class="dropdown-menu button">归档</a>
+                
+                    <a href="/about/" class="dropdown-menu button">关于</a>
+                
+                    <a href="/faq/" class="dropdown-menu button">常见问题</a>
+                
+                    <a href="/authentic/" class="dropdown-menu button">原创声明</a>
+                
+                    <a href="/privacy-policy/" class="dropdown-menu button">隐私</a>
+                
+            </div>
+        
+    </div>
+</header>
+
+
+            <main class="main">
+    
+
+<div class="post-title">
+    <h1 class="post-title__text">
+        FDE：十八年前的那套打法，换了个模型又火了一次
+    </h1>
+    
+    <div class="post-title__meta">
+        <a href="/archives/2026/12/" class="post-meta__date button">2026-12-23</a>
+        
+    <span class="separate-dot"></span><a href="/categories/AI/" class="button">AI</a>
+
+ 
+        <a class="post-cats__link" id="btn-speech" href="javascript:void(0)" onclick="toggleSpeech()" title="朗读本文">
+  🎧 朗读
+</a>
+
+        
+    
+    
+
+
+ 
+
+ 
+    </div>
+</div>
+
+
+
+<article class="post content-card">
+    <div class="post__header"></div>
+
+
+<script>
+// ===== 朗读引擎 v4 —— 单次朗读，绝不停顿 =====
+(function(){
+    var syn = window.speechSynthesis;
+    var speaking = false;
+    var paused = false;
+    var timer = null;
+    var curMsg = null;
+    var voiceCache = null;
+
+    // ---- 自动连播 ----
+    if (sessionStorage.getItem('speech_autoplay') === '1') {
+        sessionStorage.removeItem('speech_autoplay');
+        setTimeout(function(){
+            var btn = document.getElementById('btn-speech');
+            if (btn) btn.click();
+        }, 500);
+    }
+
+    function pickVoice() {
+        if (voiceCache) return voiceCache;
+        var voices = syn.getVoices();
+        var picks = ['xiaoxiao','xiao','yunxi','yunyang','zhong','mei-jia','meijia','ting-ting','tingting','huihui','yaoyao'];
+        for (var p = 0; p < picks.length; p++)
+            for (var v = 0; v < voices.length; v++)
+                if (voices[v].lang.startsWith('zh') && voices[v].name.toLowerCase().indexOf(picks[p]) !== -1)
+                    return (voiceCache = voices[v]);
+        for (var v = 0; v < voices.length; v++)
+            if (voices[v].lang.startsWith('zh'))
+                return (voiceCache = voices[v]);
+        return (voiceCache = voices[0] || null);
+    }
+
+    function updateBtn() {
+        var btn = document.getElementById('btn-speech');
+        if (!btn) return;
+        if (paused) {
+            btn.innerHTML = '▶️ 继续'; btn.classList.add('speaking');
+        } else if (speaking) {
+            btn.innerHTML = '⏹ 停止'; btn.classList.add('speaking');
+        } else {
+            btn.innerHTML = '🎧 朗读'; btn.classList.remove('speaking');
+        }
+    }
+
+    function goNext() {
+        var link = document.querySelector('.nav__next a.nav__link');
+        if (link && link.href) {
+            sessionStorage.setItem('speech_autoplay', '1');
+            window.location.href = link.href;
+        }
+    }
+
+    function pollDone() {
+        if (paused) return;
+        if (syn.speaking) return;
+        // 读完了！
+        clearInterval(timer); timer = null;
+        speaking = false; paused = false;
+        updateBtn();
+        setTimeout(goNext, 1500);
+    }
+
+    function startPoll() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(pollDone, 500);
+    }
+
+    function getArticleText() {
+        var el = document.getElementsByClassName('post__content')[0];
+        return el ? el.innerText.trim() : '';
+    }
+
+    window.toggleSpeech = function() {
+        var btn = document.getElementById('btn-speech');
+
+        // 暂停 -> 继续
+        if (paused) {
+            syn.resume();
+            paused = false;
+            startPoll();
+            updateBtn();
+            return;
+        }
+
+        // 朗读中 -> 暂停
+        if (speaking) {
+            syn.pause();
+            paused = true;
+            updateBtn();
+            return;
+        }
+
+        // 开始新的朗读
+        var text = getArticleText();
+        if (!text) return;
+
+        if (syn.getVoices().length === 0) {
+            syn.onvoiceschanged = function() {
+                syn.onvoiceschanged = null;
+                doSpeak(text);
+            };
+            syn.getVoices();
+            return;
+        }
+
+        doSpeak(text);
+    };
+
+    function doSpeak(text) {
+        var msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'zh-CN';
+        msg.rate = 0.85;
+        msg.pitch = 1.0;
+        msg.volume = 1.0;
+        var v = pickVoice();
+        if (v) msg.voice = v;
+
+        // 等语音真正开始读了再启动轮询
+        msg.onstart = function() {
+            startPoll();
+        };
+        msg.onerror = function() {
+            clearInterval(timer); timer = null;
+            speaking = false; paused = false;
+            updateBtn();
+        };
+
+        curMsg = msg;
+        speaking = true;
+        paused = false;
+        updateBtn();
+        syn.speak(msg);
+    }
+
+    window.addEventListener('beforeunload', function() {
+        if (timer) clearInterval(timer);
+        syn.cancel();
+    });
+})();
+</script>
+
+
+    <div class="post__content">
+        <p>去年翻招聘网站，我看到一条挺反常的曲线：传统算法岗的帖子在缩，带 FDE 三个字母的帖子在猛涨。Bloomberry 统计了约 1000 条这类招聘，2025 年 1 到 10 月同比涨了 1165%。这个数字得打个折看。基数本来就小，里面约三成还是换了个头衔的售前工程师。但方向没什么争议，OpenAI、Anthropic 在招，YC 系公司里也有一批在招。</p>
+<p>不少人顺手把 FDE 算成 OpenAI 发明的 AI 时代新岗位。查下去才发现，这套做法在 Palantir 已经跑了快二十年，只是当年装的是数据平台，今天换成了大模型。</p>
+<h2 id="从间谍身上磨出来的需求"><a href="#从间谍身上磨出来的需求" class="headerlink" title="从间谍身上磨出来的需求"></a>从间谍身上磨出来的需求</h2><p>Palantir 2003 年成立，最早的客户是 CIA、NSA 和美军情报部门。正常的互联网创业流程在这里完全失灵。你没法约客户做用户访谈，更没法问一句”你平时到底怎么工作”。对方是间谍，不会告诉你。</p>
+<p>创始人 Stephen Cohen 用的办法笨得可爱：先做一个粗糙的 Demo 送过去。客户说”这东西跟我们做的事毫无关系”，他不撤退，反而追问一句：”那你希望它哪里不一样？”掏出本子一条条记下来，回去改，第二天再送上门。改了再被骂，骂了再改。</p>
+<p>我喜欢这个细节胜过后面所有宏大叙事。它说明在复杂领域，客户在看到能跑的东西之前，往往说不清自己要什么。需求是坐在现场磨出来的，不是访谈出来的。</p>
+<h2 id="2007-年，给它起了名字"><a href="#2007-年，给它起了名字" class="headerlink" title="2007 年，给它起了名字"></a>2007 年，给它起了名字</h2><p>2007 年，现任 CTO Shyam Sankar 把这套打法命名为 Forward Deployed Engineering，前沿部署工程。名字的灵感来自 CEO Alex Karp 的一个比喻：法式餐厅里，好的服务员其实该算后厨的一部分，他们懂菜，也把客人的真实反应带回厨房。</p>
+<p>Sankar 还有一句话更直接：”如果一个问题能通过需求文档解决，那它早就被解决了。”放到 2026 年的企业 AI 项目上，照样成立。</p>
+<p>补一句口径：2007 年是 Sankar 自己的回忆，能查到的独立公开记录里，Palantir 至少在 2009 年已经用上了这个头衔；a16z 在 2026 年 1 月的文章则把正式更名记为 2011 年。年份有出入，不影响主线。</p>
+<p>Palantir 内部管这类工程师叫 Delta。名字来源有两个版本，一说商务团队按北约字母表排 Alpha、Bravo、Charlie、Delta，一说借了三角洲特种部队，强调前线行动人员。我更愿意信后一个，但没找到能一锤定音的材料。真正有用的是他们那组对照：Dev 是一项能力服务很多客户，Delta 是一个客户配齐很多能力。</p>
+<p>2016 年之前，Delta 的人数一度超过传统软件工程师。后来 Foundry 平台成熟，比例才慢慢降下来。Palantir 在 2020 年 11 月的官方博客里还专门写过这类工程师，正式头衔叫 FDSE，内部仍沿用 Delta 这个代号。</p>
+<h2 id="模型遇到的是老问题"><a href="#模型遇到的是老问题" class="headerlink" title="模型遇到的是老问题"></a>模型遇到的是老问题</h2><p>沉寂了近十年，2024 年底开始，AI 实验室在客户现场碰到了和 Palantir 早年类似的情况。模型在 Demo 里很惊艳，一进企业就卡住：数据散在各处，脏，对不上账；核心系统是十几二十年前的 ERP、OA 和权限体系；流程里全是例外、潜规则和人情；PoC 做完了，没人负责把它推到生产环境。</p>
+<p>OpenAI 从 2024 年底起搭 FDE 团队，2025 年初由 Colin Jarvis 牵头，从 2 个人扩到十几个，分布在 8 个城市。Anthropic 的 Applied AI 团队大量招人；Databricks 在 2026 年 6 月把原来的 Professional Services 组织改组成 Forward Deployed Engineering。</p>
+<p>2026 年 5 月，OpenAI 成立 Deployment Company，首期投入超 40 亿美元，收购咨询公司 Tomoro，带进约 150 名 FDE 和部署专家。6 月 30 日，AWS 投入 10 亿美元，成立专门的 Forward Deployed Engineering 组织。7 月 2 日，微软投入 25 亿美元、动员 6000 名行业与工程专家，成立 Microsoft Frontier Company。10 月，Anthropic 宣布投入 1 亿美元办 Claude Frontier Academy，计划到 2027 年底培养 1 万名 “Frontier Deployed Engineer”，这批人由客户和合作伙伴提名，结业后回原公司带队做 Claude 项目。</p>
+<p>以前是公司里有个 FDE 团队，现在有公司本身就是为 FDE 搭起来的。a16z 在 2025 年 6 月称 FDE 是创业公司最热门的岗位；2026 年 1 月又专门写文章谈”Palantir 化”，同时给了一句冷水：Palantir 有效是因为底下真有平台，只把驻场工程师这一层抄过去，最后会落下一堆没法维护的定制部署。</p>
+<h2 id="变的是什么"><a href="#变的是什么" class="headerlink" title="变的是什么"></a>变的是什么</h2><p>工具换了。Palantir 时代落地的是数据平台，现在落地的是大模型、Agent 和 RAG。Bloomberry 那份统计里，公布薪资区间的 FDE 岗位中位基本工资约 17.4 万美元，68% 要求出差，带销售配额的是 0%。公司按工程师的价付钱。</p>
+<p>软件不会自己部署自己。中间缺的那个人，干的还是同一件事。</p>
+<h2 id="回到中小企业"><a href="#回到中小企业" class="headerlink" title="回到中小企业"></a>回到中小企业</h2><p>我倒不觉得每家公司都该照抄这个编制。FDE 是人力密集的打法，大厂敢砸几十亿美元，是因为它同时握着模型、云和咨询入口，驻场成本能从别处收回来。</p>
+<p>模型已经不稀缺，能把模型塞进真实业务里的人稀缺。大企业请得起外部 FDE 来治数据孤岛，中小企业更多得靠内部长出一个”类 FDE”的人，既懂业务，又能把演示一路做到上线。</p>
+<p>还有一个坑得提前说。FDE 这个头衔正在被稀释，Bloomberry 的分类里真正驻场写生产代码的约占六成，另外三成接近改名的售前。招人或者挑供应商时，先看这两条：他写的代码最后有没有留在你的生产环境里，他学到的东西有没有回流到产品。你们团队现在把 AI 接进业务，卡在哪一步？</p>
+
+    </div>
+    
+    <div class="post__license">
+        <p>
+            <strong>本文作者：</strong>Samjoe Yang
+        </p>
+        <p>
+            <strong>
+                本文链接：
+            </strong>
+            <a href="https://need.uno/fde-lao-cai-zhuang-xin-pan/">https://need.uno/fde-lao-cai-zhuang-xin-pan/</a>
+        </p>
+        
+            <strong>
+                <p>版权声明：本作品采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">知识共享署名-相同方式共享 4.0 国际许可协议</a> 进行许可。</p>
+
+            </strong>
+        
+    </div>
+ 
+    <div class="post-footer__meta"><p>更新于 2027-01-01</p></div> 
+    <div class="post-entry__tags"><a href="/tags/AI/" class="post-tags__link button"># AI</a><a href="/tags/OpenAI/" class="post-tags__link button"># OpenAI</a><a href="/tags/FDE/" class="post-tags__link button"># FDE</a><a href="/tags/Palantir/" class="post-tags__link button"># Palantir</a><a href="/tags/Anthropic/" class="post-tags__link button"># Anthropic</a><a href="/tags/%E5%89%8D%E6%B2%BF%E9%83%A8%E7%BD%B2%E5%B7%A5%E7%A8%8B/" class="post-tags__link button"># 前沿部署工程</a></div> 
+    
+<!-- 分享相关脚本只在有分享按钮的页面加载 -->
+<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script defer src="/js/wechat-share.js"></script>
+<div class="post-share">
+    <div class="share-buttons">
+        
+            <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;text=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1&amp;via=samjoeyang"
+               class="share-button"
+               data-share="twitter"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-twitter"></i>
+            </a>
+        
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F"
+               class="share-button"
+               data-share="facebook"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-facebook"></i>
+            </a>
+        
+            <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;title=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1"
+               class="share-button"
+               data-share="reddit"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-reddit"></i>
+            </a>
+        
+            <a href="https://t.me/share/url?url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;text=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1"
+               class="share-button"
+               data-share="telegram"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-telegram"></i>
+            </a>
+        
+            <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;title=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1&amp;summary="
+               class="share-button"
+               data-share="linkedin"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-linkedin"></i>
+            </a>
+        
+            <a href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;title=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1&amp;pic="
+               class="share-button"
+               data-share="weibo"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-weibo"></i>
+            </a>
+        
+            <a href="https://connect.qq.com/widget/shareqq/index.html?url=https%3A%2F%2Fneed.uno%2Ffde-lao-cai-zhuang-xin-pan%2F&amp;title=FDE%EF%BC%9A%E5%8D%81%E5%85%AB%E5%B9%B4%E5%89%8D%E7%9A%84%E9%82%A3%E5%A5%97%E6%89%93%E6%B3%95%EF%BC%8C%E6%8D%A2%E4%BA%86%E4%B8%AA%E6%A8%A1%E5%9E%8B%E5%8F%88%E7%81%AB%E4%BA%86%E4%B8%80%E6%AC%A1&amp;summary=&amp;pics="
+               class="share-button"
+               data-share="qq"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-qq"></i>
+            </a>
+        
+            <a href="javascript:void(0)"
+               class="share-button"
+               data-share="wechat"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-weixin"></i>
+            </a>
+        
+            <a href="javascript:void(0)"
+               class="share-button"
+               data-share="wechat-moments"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fas fa-share-alt"></i>
+            </a>
+        
+    </div>
+</div>
+
+<style>
+.post-share {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.share-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.share-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--main-color);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.share-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.share-button i {
+    font-size: 1.2rem;
+}
+</style>
+
+
+
+</article>
+
+
+    <div class="nav">
+        <div class="nav__prev">
+            
+                <a href="/35b-mo-xing-sai-jin-24gb-de-macbook-shun-shou-rang-ji-ge-ai-ti-wo-gan-huo/" class="nav__link">
+                    <div>
+                        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M589.088 790.624L310.464 512l278.624-278.624 45.248 45.248L400.96 512l233.376 233.376z" fill="#808080"></path></svg>
+                    </div>
+                    <div>
+                        <div class="nav__label">
+                            上一篇
+                        </div>
+                        <div class="nav__title">
+                            把 35B 模型塞进 24GB 的 MacBook，顺手让几个 AI 替我干活
+                        </div>
+                    </div>
+                </a>
+            
+        </div>
+        <div class="nav__next">
+            
+                <a href="/qi-ye-ai-zi-jian-zi-guan-xian-suan-zhang-zai-tan-zhu-quan/" class="nav__link">
+                    <div>
+                        <div class="nav__label">
+                            下一篇
+                        </div>
+                        <div class="nav__title">
+                            企业 AI 自建自管：先算账，再谈主权
+                        </div>
+                    </div>
+                    <div>
+                        <svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M434.944 790.624l-45.248-45.248L623.04 512l-233.376-233.376 45.248-45.248L713.568 512z" fill="#808080"></path></svg>
+                    </div>
+                </a>
+            
+        </div>
+    </div>
+
+
+
+    <div class="post__comments content-card" id="comment">
+        
+    <h4>评论</h4>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+<!-- 必须同步执行（不能 defer/async）：utterances 的 client.js 在加载时会读取
+     localStorage['utterances-session']，本脚本要赶在它之前清掉无法解密的陈旧 session -->
+<script src="/js/utterances-session-reset.js"></script>
+<div id="utterances-container" sid="fde-lao-cai-zhuang-xin-pan/"></div>
+<script type="text/javascript">
+  var repo = "samjoeyang/blog2025";
+  var issueTerm = "title";
+  var theme = "github-light";
+  var label = "";
+  (function () {
+    var container = document.getElementById("utterances-container");
+    var script = document.createElement("script");
+    script.src = "https://utteranc.es/client.js";
+    script.setAttribute("repo", repo);
+    script.setAttribute("issue-term", issueTerm);
+    script.setAttribute("theme", theme);
+    script.setAttribute("label", label);
+    script.crossorigin = "anonymous";
+    script.async = true;
+
+    container.appendChild(script);
+  })();
+</script>
+
+
+
+
+    </div>
+
+
+
+</main>
+
+            <footer class="footer">
+    
+    
+
+
+    
+     
+ 
+
+ 
+    
+        
+        <p class="footer-copyright">
+            Copyright © 2027 <a href="/">Need.UNO</a>
+        </p>
+    
+    
+    <!-- <p>Powered by <a href="https://hexo.io" target="_blank">Hexo</a> | Theme - <a href="https://github.com/ChrAlpha/hexo-theme-cards" target="_blank">Cards</a></p> -->
+</footer>
+
+        </div>
+        
+    <script defer src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.1.0/dist/lazyload.min.js"></script>
+    <script>
+        window.lazyLoadOptions = {
+            elements_selector: ".lazy",
+            threshold: 0
+        };
+    </script>
+ 
+
+ 
+
+
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KBL1X494XR');
+    // gtag.js 初始化会在主线程跑一段较重的同步任务。放在 <head> 里会挤占首屏关键路径，
+    // 表现为 Chrome 控制台的 "setTimeout handler took XXXms" Violation，并拖慢 FCP。
+    // 改为等页面 load 完成后再于空闲期动态插入脚本；config 仍会先入 dataLayer 队列，pageview 不丢。
+    (function () {
+      var load = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KBL1X494XR';
+        document.head.appendChild(s);
+      };
+      var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 300); };
+      if (document.readyState === 'complete') {
+        idle(load);
+      } else {
+        window.addEventListener('load', function () { idle(load); });
+      }
+    })();
+</script>
+
+
+
+ 
+
+ 
+
+
+
+ 
+
+
+
+ 
+
+
+    
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+
+    
+
+    
+
+    
+    
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    
+
+    
+    
+    
+
+
+
+    </body>
+</html>
